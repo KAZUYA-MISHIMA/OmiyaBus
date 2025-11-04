@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="大宮駅周辺のバス乗り場を可視化し、行き先情報を確認できる案内システム">
+    <meta name="theme-color" content="#1a237e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="OMIYA Bus">
+    <link rel="manifest" href="manifest.json">
+    <title>OMIYA Bus Route - 大宮駅バス乗り場案内</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>大宮駅バス乗り場案内</h1>
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="east">東口</button>
+                <button class="tab-btn" data-tab="west">西口</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="legend-icon bus-stop-icon"></span>
+                        <span>一般バス停</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon alight-only-icon"></span>
+                        <span>降車専用</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-icon highway-icon"></span>
+                        <span>高速バス</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div id="stop-info" class="stop-info hidden">
+                    <div class="stop-header">
+                        <h2 id="stop-name">バス停情報</h2>
+                        <button class="close-btn" id="close-info">×</button>
+                    </div>
+                    <div class="stop-details">
+                        <p id="stop-location"></p>
+                        <div class="next-departure">
+                            <h3>次の出発予定</h3>
+                            <div id="next-departures"></div>
+                        </div>
+                        <div class="destinations">
+                            <h3>行き先一覧</h3>
+                            <div id="destination-list"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="route-list" class="route-list">
+                    <h2 id="route-list-title">東口出発系統</h2>
+                    <div id="route-list-content"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

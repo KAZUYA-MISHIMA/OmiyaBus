@@ -1,0 +1,532 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #1a237e;
+}
+
+.tab-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: 2px solid #1a237e;
+    background-color: #fff;
+    color: #1a237e;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    background-color: #e8eaf6;
+}
+
+.tab-btn.active {
+    background-color: #1a237e;
+    color: #fff;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 20px;
+}
+
+.map-container {
+    position: relative;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+#map {
+    width: 100%;
+    height: 600px;
+}
+
+.map-legend {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.legend-item:last-child {
+    margin-bottom: 0;
+}
+
+.legend-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.bus-stop-icon {
+    background-color: #2196F3;
+    border: 2px solid #fff;
+}
+
+.alight-only-icon {
+    background-color: #FF9800;
+    border: 2px solid #fff;
+}
+
+.highway-icon {
+    background-color: #9C27B0;
+    border: 2px solid #fff;
+}
+
+.info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* スマホ向け：スクロール可能な情報パネル */
+@media (max-width: 768px) {
+    .info-panel {
+        position: relative;
+        max-height: calc(100vh - 450px);
+        min-height: 200px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+    
+    .route-list {
+        max-height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .stop-info {
+        position: relative;
+        z-index: 10;
+    }
+}
+
+.stop-info,
+.route-list {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+
+.stop-info.hidden {
+    display: none;
+}
+
+.stop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.stop-header h2 {
+    font-size: 20px;
+    color: #1a237e;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+.close-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.stop-details p {
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.next-departure,
+.destinations {
+    margin-bottom: 20px;
+}
+
+.next-departure:last-child,
+.destinations:last-child {
+    margin-bottom: 0;
+}
+
+h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #1a237e;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.departure-item {
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    border-left: 4px solid #2196F3;
+}
+
+.departure-time {
+    font-weight: bold;
+    color: #1a237e;
+    margin-bottom: 4px;
+}
+
+.departure-route {
+    font-size: 14px;
+    color: #666;
+}
+
+.destination-item {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    font-size: 14px;
+    border-left: 3px solid #4CAF50;
+}
+
+.route-list h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #1a237e;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.route-group {
+    margin-bottom: 20px;
+}
+
+.route-group-title {
+    font-weight: bold;
+    font-size: 16px;
+    color: #1a237e;
+    margin-bottom: 10px;
+    padding: 8px;
+    background-color: #e8eaf6;
+    border-radius: 4px;
+}
+
+.route-item {
+    padding: 8px 12px;
+    margin-left: 10px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: #555;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.route-item:hover {
+    background-color: #f0f0f0;
+}
+
+/* カスタムマーカー */
+.custom-marker {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 12px;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.custom-marker:hover {
+    transform: scale(1.1);
+}
+
+.marker-bus-stop {
+    background-color: #2196F3;
+}
+
+.marker-alight-only {
+    background-color: #FF9800;
+}
+
+.marker-highway {
+    background-color: #9C27B0;
+}
+
+.custom-div-icon {
+    background: transparent;
+    border: none;
+}
+
+/* タブレット向け */
+@media (max-width: 1024px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+    
+    #map {
+        height: 500px;
+    }
+    
+    .info-panel {
+        max-height: 500px;
+        overflow-y: auto;
+    }
+}
+
+/* スマホ向け */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+    
+    header h1 {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+    
+    .tab-btn {
+        padding: 12px 16px;
+        font-size: 15px;
+        flex: 1;
+    }
+    
+    main {
+        gap: 15px;
+    }
+    
+    #map {
+        height: 400px;
+    }
+    
+    .map-legend {
+        bottom: 10px;
+        right: 10px;
+        padding: 10px;
+        font-size: 12px;
+    }
+    
+    .legend-item {
+        margin-bottom: 6px;
+        font-size: 12px;
+    }
+    
+    .legend-icon {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .stop-info,
+    .route-list {
+        padding: 15px;
+    }
+    
+    .stop-header h2 {
+        font-size: 18px;
+    }
+    
+    .stop-details p {
+        font-size: 13px;
+    }
+    
+    h3 {
+        font-size: 15px;
+    }
+    
+    .departure-item {
+        padding: 8px;
+    }
+    
+    .departure-time {
+        font-size: 15px;
+    }
+    
+    .departure-route {
+        font-size: 13px;
+    }
+    
+    .destination-item {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+    
+    .route-list h2 {
+        font-size: 16px;
+    }
+    
+    .route-group-title {
+        font-size: 15px;
+        padding: 6px;
+    }
+    
+    .route-item {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+    
+    .custom-marker {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+        border-width: 2px;
+    }
+    
+    .info-panel {
+        max-height: none;
+        overflow-y: visible;
+    }
+}
+
+/* 小さいスマホ向け */
+@media (max-width: 480px) {
+    .container {
+        padding: 8px;
+    }
+    
+    header {
+        padding: 12px;
+    }
+    
+    header h1 {
+        font-size: 18px;
+    }
+    
+    .tab-btn {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
+    
+    #map {
+        height: 350px;
+    }
+    
+    .map-legend {
+        bottom: 8px;
+        right: 8px;
+        padding: 8px;
+        font-size: 11px;
+    }
+    
+    .custom-marker {
+        width: 26px;
+        height: 26px;
+        font-size: 10px;
+    }
+    
+    .stop-info,
+    .route-list {
+        padding: 12px;
+    }
+    
+    .stop-header h2 {
+        font-size: 16px;
+    }
+    
+    .close-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 20px;
+    }
+}
+
+/* タッチデバイス向けの最適化 */
+@media (hover: none) and (pointer: coarse) {
+    .tab-btn {
+        min-height: 44px; /* タッチターゲットの最小サイズ */
+    }
+    
+    .route-item {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .close-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+    
+    .custom-marker {
+        min-width: 32px;
+        min-height: 32px;
+    }
+}
+
+/* 横画面向け */
+@media (max-width: 768px) and (orientation: landscape) {
+    #map {
+        height: 300px;
+    }
+    
+    .info-panel {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+}
